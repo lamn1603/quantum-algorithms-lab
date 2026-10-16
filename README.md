@@ -1,48 +1,44 @@
 # Quantum Algorithms Lab
 
-Implémentation, tests et analyse comparative de quatre algorithmes quantiques
-fondamentaux avec [Qiskit](https://www.ibm.com/quantum/qiskit), réalisés dans
-le cadre de mes études en sciences de l'information quantique.
+Implementation, testing and comparative analysis of four fundamental quantum algorithms using Qiskit, completed as part of my studies in quantum information science.
 
-## Algorithmes implémentés
+## Implemented Algorithms
 
-| Algorithme | Fichier | Problème résolu | Avantage quantique |
+| Algorithm | File | Problem Solved | Quantum Advantage |
 |---|---|---|---|
-| **Deutsch-Jozsa** | `src/algorithms/deutsch_jozsa.py` | Déterminer si une fonction booléenne est constante ou équilibrée | Exponentiel (1 requête vs `2^(n-1)+1`) |
-| **Grover** | `src/algorithms/grover.py` | Recherche dans une base non structurée | Quadratique (`O(√N)` vs `O(N)`) |
-| **QAOA** | `src/algorithms/qaoa_maxcut.py` | MaxCut (optimisation combinatoire, NP-difficile) | Heuristique, approximation |
-| **VQE** | `src/algorithms/vqe.py` | Énergie de l'état fondamental d'un Hamiltonien | Simulation de systèmes quantiques |
+| Deutsch-Jozsa | `src/algorithms/deutsch_jozsa.py` | Determine whether a Boolean function is constant or balanced | Exponential (1 query vs 2^(n-1)+1) |
+| Grover | `src/algorithms/grover.py` | Search in an unstructured database | Quadratic (O(√N) vs O(N)) |
+| QAOA | `src/algorithms/qaoa_maxcut.py` | MaxCut (combinatorial optimization, NP-hard) | Heuristic, approximation |
+| VQE | `src/algorithms/vqe.py` | Ground-state energy of a Hamiltonian | Simulation of quantum systems |
 
-Chaque algorithme est accompagné d'une comparaison avec sa solution exacte ou
-classique afin de vérifier concrètement sa correction et sa performance.
+Each algorithm is accompanied by a comparison with its exact or classical solution, to concretely verify its correctness and performance.
 
-## Structure du dépôt
+## Repository Structure
 
-```
 quantum-algorithms-lab/
 ├── src/
-│   ├── algorithms/       # Implémentation de chaque algorithme
-│   └── utils/            # Visualisation des résultats
-├── tests/                 # Suite de tests unitaires (pytest)
-├── benchmarks/             # Résultats et figures générés
-├── docs/                  # Notes théoriques
-├── run_benchmarks.py       # Script principal : exécute tout et génère les figures
+│ ├── algorithms/ # Implementation of each algorithm
+│ └── utils/ # Results visualization
+├── tests/ # Unit test suite (pytest)
+├── benchmarks/ # Generated results and figures
+├── docs/ # Theory notes
+├── run_benchmarks.py # Main script: runs everything and generates figures
 └── requirements.txt
-```
+
 
 ## Installation
 
 ```bash
-git clone <url-du-depot>
+git clone <repository-url>
 cd quantum-algorithms-lab
 python -m venv venv
-source venv/bin/activate  # Windows : venv\Scripts\activate
+source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Utilisation
+## Usage
 
-Exécuter un algorithme individuellement :
+Run an algorithm individually:
 
 ```bash
 python -m src.algorithms.deutsch_jozsa
@@ -51,50 +47,40 @@ python -m src.algorithms.qaoa_maxcut
 python -m src.algorithms.vqe
 ```
 
-Exécuter l'ensemble des benchmarks et générer les figures :
+Run all benchmarks and generate the figures:
 
 ```bash
 python run_benchmarks.py
 ```
 
-Lancer la suite de tests :
+Run the test suite:
 
 ```bash
 pytest tests/ -v
 ```
 
-## Résultats obtenus
+## Results
 
-- **Deutsch-Jozsa** : distinction parfaite entre fonctions constantes et
-  équilibrées en une seule évaluation, sur `n = 4` qubits.
-- **Grover** : retrouve l'état marqué avec une probabilité de succès
-  d'environ 96 % sur un espace de recherche de 16 éléments, en seulement 3
-  itérations (contre 8 en moyenne classiquement).
-- **QAOA** : atteint 100 % de la valeur de coupe optimale (validée par force
-  brute) sur un graphe test à 5 sommets, avec `p = 2` couches.
-- **VQE** : converge vers l'énergie exacte de l'état fondamental avec une
-  erreur inférieure à 0.03 (unités arbitraires), en ~120 itérations de
-  l'optimiseur COBYLA.
+- **Deutsch-Jozsa:** perfect distinction between constant and balanced functions in a single evaluation, on n = 4 qubits.
+- **Grover:** finds the marked state with a success probability of about 96% on a search space of 16 elements, in only 3 iterations (versus 8 on average classically).
+- **QAOA:** reaches 100% of the optimal cut value (validated by brute force) on a 5-vertex test graph, with p = 2 layers.
+- **VQE:** converges to the exact ground-state energy with an error below 0.03 (arbitrary units), in about 120 iterations of the COBYLA optimizer.
 
-Les graphiques détaillés sont générés dans `benchmarks/figures/` après
-exécution de `run_benchmarks.py`.
+Detailed plots are generated in `benchmarks/figures/` after running `run_benchmarks.py`.
 
-## Stack technique
+## Tech Stack
 
-- **[Qiskit](https://www.ibm.com/quantum/qiskit)** — construction et
-  transpilation des circuits quantiques
-- **Qiskit Aer** — simulation haute performance
-- **SciPy** (`COBYLA`) — optimisation classique pour les algorithmes
-  variationnels (QAOA, VQE)
-- **NetworkX** — représentation de graphes pour MaxCut
-- **Matplotlib** — visualisation
-- **pytest** — tests unitaires, intégrés à une pipeline CI GitHub Actions
+- **Qiskit**: construction and transpilation of quantum circuits
+- **Qiskit Aer**: high-performance simulation
+- **SciPy (COBYLA)**: classical optimization for the variational algorithms (QAOA, VQE)
+- **NetworkX**: graph representation for MaxCut
+- **Matplotlib**: visualization
+- **pytest**: unit tests, integrated into a GitHub Actions CI pipeline
 
-## Notes théoriques
+## Theory Notes
 
-Voir [`docs/theorie.md`](docs/theorie.md) pour un résumé des principes
-mathématiques derrière chaque algorithme, avec références.
+See `docs/theorie.md` for a summary of the mathematical principles behind each algorithm, with references. (Tip: rename it to `theory.md` if you translate that file too.)
 
-## Licence
+## License
 
-Ce projet est distribué sous licence MIT — voir [`LICENSE`](LICENSE).
+This project is distributed under the MIT license. See `LICENSE`.
